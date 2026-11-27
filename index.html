@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="ByteCare — assistência técnica fictícia em computadores e notebooks. Conheça serviços, valores ilustrativos e solicite um orçamento demonstrativo.">
+  <meta name="robots" content="index, follow">
+  <title>ByteCare — Assistência técnica em informática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      --ink: #101b2b;
+      --ink-2: #17283c;
+      --ink-3: #22384e;
+      --paper: #f5f6f3;
+      --paper-2: #e9edea;
+      --white: #fff;
+      --muted: #657180;
+      --muted-light: #aab4be;
+      --line: rgba(16, 27, 43, .13);
+      --line-dark: rgba(255,255,255,.14);
+      --blue: #5fc8e8;
+      --blue-strong: #1599c5;
+      --blue-soft: #dff4f9;
+      --radius: 4px;
+      --max: 1240px;
+      --shadow: 0 22px 60px rgba(5, 18, 32, .13);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.menu-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { color: var(--ink); background: var(--blue); }
+    .container { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 11px;
+      margin: 0; color: var(--blue-strong); font-size: 10px; font-weight: 700;
+      letter-spacing: .17em; line-height: 1.4; text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
+    .eyebrow.light { color: var(--blue); }
+    .section-heading { max-width: 720px; }
+    .section-heading h2, .about-copy h2, .contact-copy h2, .closing-copy h2 {
+      margin: 18px 0 0; font-family: Manrope, sans-serif; font-weight: 700;
+      font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -.055em;
+    }
+    .section-heading p, .about-copy > p, .contact-copy > p {
+      max-width: 590px; margin: 18px 0 0; color: var(--muted);
+      font-size: 15px; line-height: 1.8;
+    }
+    .btn {
+      min-height: 52px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 12px; padding: 0 21px; border: 1px solid transparent; border-radius: 2px;
+      background: var(--blue); color: var(--ink); cursor: pointer; font-size: 12px;
+      font-weight: 700; letter-spacing: .01em; transition: background .22s ease, color .22s ease,
+      border-color .22s ease, transform .22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: #8bdcf2; }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--blue-strong); outline-offset: 4px;
+    }
+    .btn-dark { background: var(--ink); color: var(--white); }
+    .btn-dark:hover { background: var(--ink-3); }
+    .btn-outline { border-color: rgba(16,27,43,.25); background: transparent; color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
+    .btn-outline-light { border-color: rgba(255,255,255,.34); background: transparent; color: var(--white); }
+    .btn-outline-light:hover { border-color: var(--white); background: rgba(255,255,255,.08); color: var(--white); }
+    .btn svg { width: 16px; height: 16px; stroke-width: 1.8; }
+
+    /* Header */
+    .site-header {
+      position: absolute; z-index: 50; inset: 0 0 auto; color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .header-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(95,200,232,.7); color: var(--blue); }
+    .brand-mark svg { width: 20px; height: 20px; stroke-width: 1.8; }
+    .brand-name { font-family: Manrope, sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.055em; }
+    .brand-name span { color: var(--blue); }
+    .desktop-nav { display: flex; align-items: center; gap: clamp(17px, 2.3vw, 32px); }
+    .desktop-nav a { position: relative; padding: 8px 0; color: rgba(255,255,255,.72); font-size: 11px; font-weight: 600; transition: color .2s ease; }
+    .desktop-nav a::after { position: absolute; right: 0; bottom: 1px; left: 0; height: 1px; background: var(--blue); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .desktop-nav a:hover, .desktop-nav a.active { color: var(--white); }
+    .desktop-nav a:hover::after, .desktop-nav a.active::after { transform: scaleX(1); }
+    .header-cta { min-height: 43px; padding-inline: 16px; font-size: 11px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line-dark); background: transparent; color: var(--white); cursor: pointer; }
+    .menu-toggle svg { width: 20px; height: 20px; }
+    .mobile-menu { display: none; }
+
+    /* Hero */
+    .hero { position: relative; min-height: 760px; overflow: hidden; background: var(--ink); color: var(--white); }
+    .hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,25,41,.98) 0%, rgba(12,25,41,.93) 42%, rgba(12,25,41,.3) 100%); content: ""; z-index: 1; pointer-events: none; }
+    .hero-photo { position: absolute; top: 0; right: 0; width: 59%; height: 100%; object-fit: cover; object-position: center; opacity: .78; }
+    .hero-grid { position: relative; z-index: 2; min-height: 760px; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; padding-top: 100px; }
+    .hero-copy { position: relative; z-index: 3; max-width: 660px; padding: 54px 0 76px; }
+    .demo-tag { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 30px; color: #c8d2db; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .demo-tag .tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(95,200,232,.13); }
+    .hero h1 { max-width: 700px; margin: 0; font-family: Manrope, sans-serif; font-size: clamp(46px, 6.5vw, 82px); font-weight: 700; letter-spacing: -.075em; line-height: .99; }
+    .hero h1 em { color: var(--blue); font-style: normal; }
+    .hero-lede { max-width: 530px; margin: 27px 0 0; color: #b6c1cb; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 13px 25px; margin-top: 56px; padding-top: 23px; border-top: 1px solid var(--line-dark); }
+    .proof-item { display: inline-flex; align-items: center; gap: 8px; color: #d5dde4; font-size: 10px; font-weight: 500; }
+    .proof-item svg { width: 15px; height: 15px; color: var(--blue); stroke-width: 1.8; }
+    .hero-visual { position: relative; height: 540px; align-self: end; margin: 0 -32px 68px 8px; }
+    .hero-image-frame { position: absolute; inset: 0 0 0 0; overflow: hidden; border: 1px solid rgba(255,255,255,.2); }
+    .hero-image-frame::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(10,22,36,.58)); content: ""; }
+    .hero-image-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .hero-image-caption { position: absolute; z-index: 2; right: 22px; bottom: 20px; left: 22px; display: flex; align-items: end; justify-content: space-between; gap: 16px; color: white; }
+    .hero-image-caption small { display: block; margin-bottom: 7px; color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .hero-image-caption strong { font-family: Manrope, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+    .caption-index { font-family: Manrope, sans-serif; color: rgba(255,255,255,.72); font-size: 12px; letter-spacing: .1em; }
+    .hero-side-note { position: absolute; top: 44px; right: 22px; z-index: 3; writing-mode: vertical-rl; color: rgba(255,255,255,.65); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .hero-bottom-line { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; height: 1px; background: var(--line-dark); }
+
+    /* Quick introduction strip */
+    .intro-strip { background: var(--blue); }
+    .intro-strip-inner { min-height: 91px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; gap: 20px; }
+    .intro-stat { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 11px; font-weight: 700; }
+    .intro-stat svg { width: 19px; height: 19px; stroke-width: 1.8; }
+    .strip-note { max-width: 220px; color: rgba(16,27,43,.74); font-size: 9px; line-height: 1.5; text-align: right; }
+
+    /* Services */
+    .services-section { padding: 128px 0 120px; background: var(--paper); }
+    .services-top { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 54px; }
+    .services-top .section-heading { max-width: 690px; }
+    .services-side-note { max-width: 205px; padding-bottom: 5px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .services-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; }
+    .service-feature { position: relative; min-height: 510px; overflow: hidden; background: var(--ink); color: white; }
+    .service-feature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .48; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .service-feature:hover > img { transform: scale(1.035); }
+    .service-feature::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,24,40,.04), rgba(10,24,40,.96)); content: ""; }
+    .service-feature-content { position: absolute; z-index: 1; right: 35px; bottom: 34px; left: 35px; }
+    .service-number { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .service-number::before { width: 24px; height: 1px; background: currentColor; content: ""; }
+    .service-feature h3 { max-width: 450px; margin: 17px 0 10px; font-family: Manrope, sans-serif; font-size: clamp(27px, 3vw, 38px); letter-spacing: -.055em; line-height: 1.08; }
+    .service-feature p { max-width: 455px; margin: 0; color: #c2ccd5; font-size: 13px; line-height: 1.75; }
+    .service-feature-bottom { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line-dark); }
+    .price-label { display: block; margin-bottom: 5px; color: #9facb8; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .price { font-family: Manrope, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.045em; }
+    .service-link { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: 11px; font-weight: 700; }
+    .service-link svg { width: 15px; height: 15px; transition: transform .2s ease; }
+    .service-link:hover svg { transform: translateX(4px); }
+    .services-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; background: var(--paper-2); }
+    .service-item { min-height: 245px; display: flex; flex-direction: column; justify-content: space-between; padding: 25px 24px 22px; border-bottom: 1px solid var(--line); transition: background .22s ease; }
+    .service-item:nth-child(odd) { border-right: 1px solid var(--line); }
+    .service-item:hover { background: #e1e8e6; }
+    .service-item-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .service-icon { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid rgba(16,27,43,.2); color: var(--blue-strong); }
+    .service-icon svg { width: 19px; height: 19px; stroke-width: 1.7; }
+    .service-item-index { color: #8c989f; font-family: Manrope, sans-serif; font-size: 11px; }
+    .service-item h3 { margin: 22px 0 8px; font-family: Manrope, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -.035em; }
+    .service-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .service-item-foot { display: flex; align-items: end; justify-content: space-between; gap: 10px; margin-top: 20px; }
+    .service-item-foot .price { font-size: 18px; }
+    .service-item-foot .price-label { margin-bottom: 2px; font-size: 8px; }
+    .service-item-foot a { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid rgba(16,27,43,.22); transition: background .2s ease, color .2s ease; }
+    .service-item-foot a:hover { background: var(--ink); color: white; }
+    .service-item-foot a svg { width: 13px; height: 13px; }
+    .price-disclaimer { display: flex; align-items: start; gap: 10px; margin: 22px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .price-disclaimer svg { flex: 0 0 auto; width: 14px; height: 14px; color: var(--blue-strong); }
+
+    /* Conversion band */
+    .problem-band { position: relative; overflow: hidden; padding: 0; background: var(--ink-2); color: white; }
+    .problem-inner { min-height: 370px; display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; }
+    .problem-photo { position: relative; height: 370px; overflow: hidden; }
+    .problem-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.7); }
+    .problem-photo::after { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 65%, var(--ink-2)); content: ""; }
+    .problem-copy { position: relative; z-index: 1; padding: 58px 0 58px 48px; }
+    .problem-copy h2 { max-width: 490px; margin: 15px 0 0; font-family: Manrope, sans-serif; font-size: clamp(31px, 3.8vw, 46px); line-height: 1.08; letter-spacing: -.06em; }
+    .problem-copy p { max-width: 480px; margin: 17px 0 26px; color: #b9c4ce; font-size: 13px; line-height: 1.8; }
+
+    /* About */
+    .about-section { padding: 132px 0; background: #e9edea; }
+    .about-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(42px, 8vw, 112px); align-items: center; }
+    .about-visual { position: relative; min-height: 550px; }
+    .about-main-image { position: absolute; inset: 0 54px 42px 0; overflow: hidden; background: #cbd2cf; }
+    .about-main-image img { width: 100%; height: 100%; object-fit: cover; }
+    .about-index-card { position: absolute; right: 0; bottom: 0; width: 210px; min-height: 153px; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; background: var(--blue); color: var(--ink); }
+    .about-index-card span { font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .about-index-card strong { font-family: Manrope, sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+    .about-copy { padding: 14px 0; }
+    .about-copy h2 { max-width: 560px; }
+    .about-copy > p { max-width: 545px; }
+    .about-copy > p + p { margin-top: 14px; }
+    .about-signoff { display: flex; align-items: center; gap: 14px; margin-top: 30px; padding-top: 21px; border-top: 1px solid var(--line); }
+    .about-signoff-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(16,27,43,.35); color: var(--blue-strong); }
+    .about-signoff-mark svg { width: 18px; height: 18px; }
+    .about-signoff strong { display: block; font-family: Manrope, sans-serif; font-size: 12px; }
+    .about-signoff span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+
+    /* Benefits */
+    .benefits-section { padding: 126px 0 130px; background: var(--paper); }
+    .benefits-header { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 54px; }
+    .benefits-header .section-heading { max-width: 720px; }
+    .benefits-side { max-width: 215px; margin-bottom: 5px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .benefit { min-height: 225px; padding: 28px 30px 27px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
+    .benefit:hover { background: var(--paper-2); }
+    .benefit-top { display: flex; justify-content: space-between; align-items: center; }
+    .benefit-top svg { width: 23px; height: 23px; color: var(--blue-strong); stroke-width: 1.6; }
+    .benefit-top span { color: #929da5; font-family: Manrope, sans-serif; font-size: 10px; }
+    .benefit h3 { margin: 34px 0 10px; font-family: Manrope, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -.035em; }
+    .benefit p { max-width: 300px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+
+    /* Process */
+    .process-section { padding: 126px 0 132px; background: var(--ink); color: white; }
+    .process-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 66px; }
+    .process-head .section-heading h2 { max-width: 600px; }
+    .process-head .section-heading p { color: #aebac5; }
+    .process-count { padding-bottom: 7px; color: #91a0ad; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .process-track { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255,255,255,.23); }
+    .process-step { position: relative; min-height: 228px; padding: 27px 23px 0 0; }
+    .process-step:not(:last-child) { margin-right: 22px; }
+    .process-step::before { position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); content: ""; }
+    .process-step .step-number { color: var(--blue); font-family: Manrope, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+    .process-step h3 { margin: 36px 0 11px; font-family: Manrope, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: -.035em; }
+    .process-step p { max-width: 190px; margin: 0; color: #aebac5; font-size: 11px; line-height: 1.75; }
+    .process-bottom { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 24px; padding-top: 23px; border-top: 1px solid var(--line-dark); }
+    .process-bottom span { color: #aebac5; font-size: 10px; }
+
+    /* Reviews */
+    .reviews-section { padding: 126px 0 130px; background: var(--blue-soft); }
+    .reviews-header { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 52px; }
+    .reviews-header .section-heading { max-width: 700px; }
+    .fictional-stamp { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid rgba(16,27,43,.2); color: #536b78; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .fictional-stamp svg { width: 14px; height: 14px; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .review-card { min-height: 285px; display: flex; flex-direction: column; padding: 28px; background: rgba(255,255,255,.67); border: 1px solid rgba(16,27,43,.1); }
+    .review-top { display: flex; justify-content: space-between; gap: 16px; }
+    .review-mark { color: var(--blue-strong); font-family: Georgia, serif; font-size: 44px; line-height: .8; }
+    .stars { color: #b37b30; font-size: 13px; letter-spacing: .13em; }
+    .review-card blockquote { flex: 1; margin: 28px 0 30px; color: #394959; font-family: Manrope, sans-serif; font-size: 16px; font-weight: 600; line-height: 1.55; letter-spacing: -.02em; }
+    .review-author { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(16,27,43,.13); }
+    .review-author strong { font-size: 11px; }
+    .review-author span { color: var(--muted); font-size: 9px; }
+    .reviews-note { margin: 19px 0 0; color: #5f7480; font-size: 10px; line-height: 1.6; }
+
+    /* FAQ */
+    .faq-section { padding: 126px 0 130px; background: var(--paper); }
+    .faq-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(45px, 8vw, 115px); }
+    .faq-intro { position: sticky; top: 110px; align-self: start; }
+    .faq-intro .section-heading h2 { max-width: 390px; }
+    .faq-intro .section-heading p { max-width: 340px; }
+    .faq-contact { display: inline-flex; align-items: center; gap: 9px; margin-top: 28px; color: var(--blue-strong); font-size: 11px; font-weight: 700; }
+    .faq-contact svg { width: 16px; height: 16px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 23px 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+    .faq-question span { font-family: Manrope, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: -.025em; }
+    .faq-question svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--blue-strong); transition: transform .25s ease; }
+    .faq-question[aria-expanded="true"] svg { transform: rotate(45deg); }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+    .faq-answer > div { overflow: hidden; }
+    .faq-answer p { max-width: 610px; margin: 0; padding: 0 45px 23px 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+
+    /* Contact */
+    .contact-section { padding: 124px 0 126px; background: #e8eeeb; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(45px, 7vw, 90px); align-items: start; }
+    .contact-copy h2 { max-width: 510px; }
+    .contact-copy > p { max-width: 475px; }
+    .contact-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 34px; }
+    .contact-mini { padding-top: 14px; border-top: 1px solid var(--line); }
+    .contact-mini span { display: block; color: var(--muted); font-size: 9px; }
+    .contact-mini strong { display: block; margin-top: 6px; font-family: Manrope, sans-serif; font-size: 12px; }
+    .contact-panel { padding: 35px; background: var(--ink); color: white; box-shadow: var(--shadow); }
+    .contact-panel-head { display: flex; align-items: start; justify-content: space-between; gap: 15px; padding-bottom: 25px; border-bottom: 1px solid var(--line-dark); }
+    .contact-panel-head h3 { margin: 0; font-family: Manrope, sans-serif; font-size: 19px; letter-spacing: -.04em; }
+    .contact-panel-head span { color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .contact-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 20px; padding: 27px 0; }
+    .contact-method { display: flex; align-items: start; gap: 12px; min-width: 0; }
+    .contact-method-icon { width: 33px; height: 33px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); color: var(--blue); }
+    .contact-method-icon svg { width: 15px; height: 15px; }
+    .contact-method small { display: block; margin: 1px 0 6px; color: #9eabb8; font-size: 9px; }
+    .contact-method strong, .contact-method a { display: block; color: white; font-size: 11px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+    .contact-method a:hover { color: var(--blue); }
+    .hours { padding-top: 22px; border-top: 1px solid var(--line-dark); }
+    .hours h4 { margin: 0 0 14px; color: #aebac5; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .hours-row { display: flex; justify-content: space-between; gap: 20px; padding: 7px 0; color: #dce3e9; font-size: 10px; }
+    .hours-row span:last-child { color: #aebac5; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .contact-actions .btn { min-height: 46px; font-size: 10px; }
+    .contact-fictitious { display: flex; align-items: start; gap: 8px; margin: 18px 0 0; color: #98a8b5; font-size: 9px; line-height: 1.55; }
+    .contact-fictitious svg { flex: 0 0 auto; width: 13px; height: 13px; color: var(--blue); }
+
+    /* Closing and footer */
+    .closing-section { position: relative; overflow: hidden; padding: 86px 0; background: var(--blue); }
+    .closing-section::after { position: absolute; top: -95px; right: 6%; width: 310px; height: 310px; border: 1px solid rgba(16,27,43,.19); border-radius: 50%; content: ""; box-shadow: 0 0 0 36px rgba(16,27,43,.035), 0 0 0 72px rgba(16,27,43,.025); }
+    .closing-inner { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 35px; }
+    .closing-copy { max-width: 760px; }
+    .closing-copy .eyebrow { color: rgba(16,27,43,.72); }
+    .closing-copy h2 { max-width: 720px; font-size: clamp(34px, 4.6vw, 58px); }
+    .closing-copy p { max-width: 620px; margin: 17px 0 0; color: rgba(16,27,43,.75); font-size: 13px; line-height: 1.7; }
+    .closing-action { flex: 0 0 auto; padding-bottom: 4px; }
+    .closing-action .btn { background: var(--ink); color: white; }
+    .closing-action .btn:hover { background: var(--ink-3); }
+    .site-footer { padding: 70px 0 24px; background: #0c1624; color: white; }
+    .footer-main { display: grid; grid-template-columns: 1.25fr .8fr 1fr 1fr; gap: 38px; padding-bottom: 55px; }
+    .footer-brand .brand { margin-bottom: 20px; }
+    .footer-brand p { max-width: 260px; margin: 0; color: #9eabb8; font-size: 11px; line-height: 1.75; }
+    .footer-column h4 { margin: 5px 0 20px; color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .footer-column a, .footer-column li { display: block; margin: 0 0 11px; color: #b5c0ca; font-size: 10px; line-height: 1.5; transition: color .2s ease; }
+    .footer-column a:hover { color: white; }
+    .footer-column ul { margin: 0; padding: 0; list-style: none; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid var(--line-dark); }
+    .footer-bottom p { margin: 0; color: #8694a1; font-size: 9px; line-height: 1.6; }
+    .footer-credit { color: var(--blue) !important; font-weight: 700; }
+    .footer-disclaimer { margin: 17px 0 0; color: #778695; font-size: 9px; line-height: 1.6; }
+    .back-top { width: 36px; height: 36px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid var(--line-dark); color: var(--blue); transition: background .2s ease, color .2s ease; }
+    .back-top:hover { background: var(--blue); color: var(--ink); }
+    .back-top svg { width: 15px; height: 15px; }
+
+    /* Reveal and responsive details */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .08s; }
+    .delay-2 { transition-delay: .16s; }
+    .delay-3 { transition-delay: .24s; }
+    @media (max-width: 1050px) {
+      .container { width: min(100% - 48px, var(--max)); }
+      .desktop-nav { gap: 16px; }
+      .desktop-nav a { font-size: 10px; }
+      .header-cta { display: none; }
+      .hero, .hero-grid { min-height: 720px; }
+      .hero-visual { height: 490px; margin-right: -24px; }
+      .hero h1 { font-size: clamp(46px, 6.2vw, 70px); }
+      .services-layout { grid-template-columns: 1fr; }
+      .service-feature { min-height: 445px; }
+      .services-list { grid-template-columns: repeat(3, 1fr); }
+      .service-item { min-height: 245px; }
+      .service-item:nth-child(3) { border-right: 0; }
+      .service-item:nth-child(4) { border-right: 1px solid var(--line); }
+      .benefit { padding-inline: 23px; }
+      .footer-main { grid-template-columns: 1.2fr 1fr 1fr; }
+      .footer-brand { grid-row: span 2; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 76px; }
+      .container { width: min(100% - 40px, var(--max)); }
+      .header-inner { min-height: 74px; }
+      .desktop-nav, .header-inner > .header-cta { display: none; }
+      .menu-toggle { display: grid; }
+      .mobile-menu { position: fixed; inset: 74px 0 0; display: flex; flex-direction: column; gap: 0; padding: 17px 20px 30px; background: rgba(12,22,36,.985); transform: translateX(100%); transition: transform .28s ease; }
+      .mobile-menu.open { transform: translateX(0); }
+      .mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 18px 2px; border-bottom: 1px solid var(--line-dark); color: white; font-family: Manrope, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -.03em; }
+      .mobile-menu a svg { width: 17px; height: 17px; color: var(--blue); }
+      .mobile-menu .btn { justify-content: center; margin-top: 24px; color: var(--ink); font-family: "DM Sans", sans-serif; font-size: 12px; }
+      .hero { min-height: auto; padding-bottom: 0; }
+      .hero::before { background: linear-gradient(180deg, rgba(12,25,41,.98) 0%, rgba(12,25,41,.94) 55%, rgba(12,25,41,.55) 100%); }
+      .hero-photo { width: 100%; height: 100%; opacity: .32; object-position: 58% center; }
+      .hero-grid { min-height: auto; display: flex; flex-direction: column; align-items: stretch; padding-top: 125px; }
+      .hero-copy { padding: 0 0 34px; }
+      .demo-tag { margin-bottom: 23px; font-size: 8px; }
+      .hero h1 { max-width: 560px; font-size: clamp(43px, 12vw, 66px); }
+      .hero-lede { margin-top: 21px; font-size: 13px; }
+      .hero-actions { align-items: stretch; flex-direction: column; gap: 9px; margin-top: 27px; }
+      .hero-actions .btn { width: 100%; }
+      .hero-proof { gap: 12px 17px; margin-top: 35px; padding-top: 19px; }
+      .proof-item { font-size: 9px; }
+      .hero-visual { height: clamp(260px, 72vw, 390px); margin: 0 0 0; }
+      .hero-image-frame { inset: 0 0 0; }
+      .hero-side-note { top: 20px; right: 14px; }
+      .intro-strip-inner { min-height: auto; grid-template-columns: 1fr 1fr; gap: 18px 10px; padding-block: 22px; }
+      .intro-stat { gap: 8px; font-size: 9px; }
+      .intro-stat svg { width: 17px; height: 17px; }
+      .strip-note { max-width: none; grid-column: 1 / -1; text-align: left; }
+      .services-section, .about-section, .benefits-section, .process-section, .reviews-section, .faq-section, .contact-section { padding: 83px 0; }
+      .services-top, .benefits-header, .process-head, .reviews-header { display: block; margin-bottom: 34px; }
+      .section-heading h2, .about-copy h2, .contact-copy h2 { margin-top: 14px; font-size: clamp(32px, 8.8vw, 44px); }
+      .section-heading p, .about-copy > p, .contact-copy > p { margin-top: 14px; font-size: 13px; }
+      .services-side-note, .benefits-side { max-width: 360px; margin-top: 16px; font-size: 10px; }
+      .services-layout { gap: 10px; }
+      .service-feature { min-height: 425px; }
+      .service-feature-content { right: 22px; bottom: 22px; left: 22px; }
+      .service-feature h3 { font-size: 29px; }
+      .service-feature p { font-size: 11px; }
+      .service-feature-bottom { margin-top: 20px; }
+      .service-feature-bottom .price { font-size: 21px; }
+      .services-list { grid-template-columns: 1fr 1fr; gap: 0; }
+      .service-item { min-height: 228px; padding: 19px 16px; }
+      .service-item:nth-child(3) { border-right: 1px solid var(--line); }
+      .service-item:nth-child(even) { border-right: 0; }
+      .service-item h3 { margin-top: 17px; font-size: 14px; }
+      .service-item p { font-size: 10px; }
+      .service-item-foot { margin-top: 16px; }
+      .service-item-foot .price { font-size: 16px; }
+      .price-disclaimer { font-size: 9px; }
+      .problem-inner { display: flex; flex-direction: column; align-items: stretch; }
+      .problem-photo { height: 245px; }
+      .problem-photo::after { background: linear-gradient(180deg, transparent 55%, var(--ink-2)); }
+      .problem-copy { padding: 35px 0 42px; }
+      .problem-copy h2 { font-size: 35px; }
+      .problem-copy p { font-size: 12px; }
+      .about-grid { grid-template-columns: 1fr; gap: 43px; }
+      .about-visual { min-height: 390px; }
+      .about-main-image { inset: 0 42px 35px 0; }
+      .about-index-card { width: 176px; min-height: 120px; padding: 17px; }
+      .about-index-card strong { font-size: 25px; }
+      .about-copy { padding: 0; }
+      .benefit-grid { grid-template-columns: 1fr 1fr; }
+      .benefit { min-height: 205px; padding: 22px 17px; }
+      .benefit h3 { margin-top: 27px; font-size: 14px; }
+      .benefit p { font-size: 10px; }
+      .process-count { margin-top: 17px; }
+      .process-track { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid rgba(255,255,255,.23); margin-left: 3px; }
+      .process-step { min-height: auto; padding: 0 0 30px 28px; }
+      .process-step:not(:last-child) { margin-right: 0; }
+      .process-step::before { top: 3px; left: -4px; }
+      .process-step h3 { margin: 0 0 7px; }
+      .process-step p { max-width: 400px; }
+      .process-bottom { align-items: start; flex-direction: column; margin-top: 4px; }
+      .fictional-stamp { margin-top: 19px; }
+      .review-grid { grid-template-columns: 1fr; gap: 10px; }
+      .review-card { min-height: 235px; padding: 23px; }
+      .review-card blockquote { margin: 20px 0 23px; font-size: 15px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 36px; }
+      .faq-intro { position: static; }
+      .faq-intro .section-heading h2 { max-width: 500px; }
+      .faq-question { padding: 19px 0; }
+      .faq-question span { font-size: 13px; }
+      .faq-answer p { padding-right: 15px; font-size: 11px; }
+      .faq-contact { margin-top: 19px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 37px; }
+      .contact-highlights { margin-top: 24px; }
+      .contact-panel { padding: 24px 20px; }
+      .contact-methods { grid-template-columns: 1fr; gap: 19px; }
+      .contact-actions { flex-direction: column; }
+      .contact-actions .btn { width: 100%; }
+      .closing-section { padding: 69px 0; }
+      .closing-inner { align-items: start; flex-direction: column; gap: 25px; }
+      .closing-copy h2 { font-size: 39px; }
+      .closing-copy p { font-size: 12px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 34px 20px; padding-bottom: 36px; }
+      .footer-brand { grid-column: 1 / -1; grid-row: auto; }
+      .footer-bottom { align-items: start; }
+      .footer-bottom p { max-width: 270px; }
+    }
+    @media (max-width: 390px) {
+      .container { width: calc(100% - 32px); }
+      .hero h1 { font-size: 42px; }
+      .proof-item { width: calc(50% - 10px); }
+      .services-list { grid-template-columns: 1fr; }
+      .service-item, .service-item:nth-child(odd), .service-item:nth-child(even) { min-height: 195px; border-right: 0; }
+      .service-item:last-child { border-bottom: 0; }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .benefit { min-height: 170px; }
+      .contact-highlights { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    .whatsapp-float {
+      position: fixed; right: 26px; bottom: 26px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 12px; min-height: 66px;
+      padding: 8px 21px 8px 9px; border: 1px solid rgba(16,27,43,.08);
+      border-radius: 999px; background: rgba(255,255,255,.97); color: var(--ink);
+      box-shadow: 0 10px 28px rgba(5,18,32,.16), 0 2px 6px rgba(5,18,32,.08);
+      cursor: pointer; font: 700 12px "DM Sans", sans-serif;
+      backdrop-filter: blur(12px);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-4px); border-color: rgba(37,177,105,.35);
+      box-shadow: 0 16px 36px rgba(5,18,32,.2), 0 3px 9px rgba(5,18,32,.08);
+    }
+    .whatsapp-float:active { transform: translateY(-1px) scale(.98); }
+    .whatsapp-float-icon {
+      position: relative; width: 46px; height: 46px; flex: 0 0 46px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: #20a96b; color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    .whatsapp-float-icon svg { width: 23px; height: 23px; stroke-width: 2; }
+    .whatsapp-float-copy { display: grid; gap: 4px; text-align: left; }
+    .whatsapp-float-copy strong { font-size: 12px; letter-spacing: -.01em; }
+    .whatsapp-float-copy small { color: #718078; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+    @media (max-width: 600px) {
+      .whatsapp-float { right: 16px; bottom: 16px; min-height: 60px; padding: 7px 16px 7px 7px; gap: 9px; }
+      .whatsapp-float-icon { width: 44px; height: 44px; flex-basis: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .whatsapp-float { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="ByteCare — página inicial">
+        <span class="brand-mark"><i data-lucide="cpu" aria-hidden="true"></i></span>
+        <span class="brand-name">Byte<span>Care</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn header-cta" href="#contato" data-demo-contact>Solicitar orçamento <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação mobile" aria-hidden="true" inert>
+      <a href="#inicio">Início <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a href="#servicos">Serviços <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a href="#sobre">Sobre nós <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a href="#diferenciais">Diferenciais <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a href="#avaliacoes">Avaliações <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a href="#contato">Contato <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <a class="btn" href="#contato" data-demo-contact>Solicitar orçamento <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1768633647910-7e6fb53e5b0f?auto=format&fit=crop&w=1800&q=85" alt="Técnicos trabalhando na manutenção de uma placa-mãe" width="1800" height="1200" fetchpriority="high">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="demo-tag"><span class="tag-dot"></span> Marca 100% fictícia • Conteúdo para demonstração</p>
+          <p class="eyebrow light">Seu suporte começa aqui</p>
+          <h1>Seu computador merece funcionar <em>no máximo.</em> Deixe o conserto com a gente!</h1>
+          <p class="hero-lede">Assistência técnica especializada em computadores e notebooks. Diagnóstico, manutenção e soluções eficientes para você voltar a utilizar seu equipamento sem preocupações.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contato" data-demo-contact>Solicitar orçamento por e-mail <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn btn-outline-light" href="#servicos">Conhecer nossos serviços <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <div class="hero-proof" aria-label="Informações rápidas">
+            <span class="proof-item"><i data-lucide="badge-check" aria-hidden="true"></i> Atendimento especializado</span>
+            <span class="proof-item"><i data-lucide="scan-search" aria-hidden="true"></i> Diagnóstico técnico</span>
+            <span class="proof-item"><i data-lucide="settings-2" aria-hidden="true"></i> Manutenção preventiva e corretiva</span>
+            <span class="proof-item"><i data-lucide="clipboard-check" aria-hidden="true"></i> Transparência em cada serviço</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Fotografia de manutenção de computador">
+          <div class="hero-image-frame">
+            <img src="https://images.unsplash.com/photo-1722888061843-2bb5bc8c793f?auto=format&fit=crop&w=1200&q=85" alt="Detalhe de placa-mãe e componentes internos de computador" width="1200" height="1500" decoding="async">
+            <div class="hero-image-caption">
+              <div><small>ByteCare / Laboratório</small><strong>Tecnologia em boas mãos.</strong></div>
+              <span class="caption-index">01 — 06</span>
+            </div>
+          </div>
+          <span class="hero-side-note">Diagnóstico • Cuidado • Solução</span>
+        </div>
+      </div>
+      <div class="hero-bottom-line"></div>
+    </section>
+
+    <div class="intro-strip" aria-label="Resumo dos compromissos">
+      <div class="container intro-strip-inner">
+        <div class="intro-stat"><i data-lucide="monitor-check" aria-hidden="true"></i> Computadores e notebooks</div>
+        <div class="intro-stat"><i data-lucide="search-check" aria-hidden="true"></i> Diagnóstico técnico</div>
+        <div class="intro-stat"><i data-lucide="shield-check" aria-hidden="true"></i> Transparência no atendimento</div>
+        <p class="strip-note">Todos os serviços, informações e dados comerciais desta marca são fictícios.</p>
+      </div>
+    </div>
+
+    <section class="services-section" id="servicos">
+      <div class="container">
+        <div class="services-top reveal">
+          <div class="section-heading">
+            <p class="eyebrow">O que fazemos</p>
+            <h2>Soluções completas para seu computador</h2>
+            <p>Daquela lentidão que incomoda até problemas mais complexos. Temos uma solução para cada necessidade.</p>
+          </div>
+          <p class="services-side-note">Serviços pensados para cuidar do seu equipamento, do diagnóstico à manutenção.</p>
+        </div>
+        <div class="services-layout">
+          <article class="service-feature reveal">
+            <img src="https://images.unsplash.com/photo-1676636810289-2ac22579d988?auto=format&fit=crop&w=1300&q=85" alt="Profissional trabalhando em um notebook durante manutenção" width="1300" height="1000" loading="lazy" decoding="async">
+            <div class="service-feature-content">
+              <span class="service-number">01 / Serviço em destaque</span>
+              <h3>Manutenção de computadores</h3>
+              <p>Seu computador está lento, travando ou apresentando problemas? Realizamos manutenção para melhorar o funcionamento e a estabilidade do equipamento.</p>
+              <div class="service-feature-bottom">
+                <div><span class="price-label">A partir de</span><strong class="price">R$ 79,90</strong></div>
+                <a class="service-link" href="#contato" data-demo-contact>Consultar serviço <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+          <div class="services-list">
+            <article class="service-item reveal delay-1">
+              <div>
+                <div class="service-item-top"><span class="service-icon"><i data-lucide="monitor-cog" aria-hidden="true"></i></span><span class="service-item-index">02</span></div>
+                <h3>Formatação</h3>
+                <p>Instalação e configuração de sistemas operacionais, drivers e programas essenciais, com organização e preparação do equipamento.</p>
+              </div>
+              <div class="service-item-foot"><div><span class="price-label">A partir de</span><strong class="price">R$ 99,90</strong></div><a href="#contato" data-demo-contact aria-label="Consultar formatação"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </article>
+            <article class="service-item reveal delay-2">
+              <div>
+                <div class="service-item-top"><span class="service-icon"><i data-lucide="fan" aria-hidden="true"></i></span><span class="service-item-index">03</span></div>
+                <h3>Limpeza interna</h3>
+                <p>Remoção de poeira acumulada, limpeza dos componentes e substituição da pasta térmica para auxiliar no controle da temperatura.</p>
+              </div>
+              <div class="service-item-foot"><div><span class="price-label">A partir de</span><strong class="price">R$ 89,90</strong></div><a href="#contato" data-demo-contact aria-label="Consultar limpeza interna"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </article>
+            <article class="service-item reveal delay-1">
+              <div>
+                <div class="service-item-top"><span class="service-icon"><i data-lucide="memory-stick" aria-hidden="true"></i></span><span class="service-item-index">04</span></div>
+                <h3>Upgrade de hardware</h3>
+                <p>Mais desempenho para suas tarefas! Realizamos instalação e substituição de SSDs, memórias RAM e outros componentes compatíveis.</p>
+              </div>
+              <div class="service-item-foot"><div><span class="price-label">A partir de · mão de obra</span><strong class="price">R$ 59,90</strong></div><a href="#contato" data-demo-contact aria-label="Consultar upgrade de hardware"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </article>
+            <article class="service-item reveal delay-2">
+              <div>
+                <div class="service-item-top"><span class="service-icon"><i data-lucide="blocks" aria-hidden="true"></i></span><span class="service-item-index">05</span></div>
+                <h3>Montagem de computadores</h3>
+                <p>Montagem de computadores personalizados para trabalho, estudos e jogos, considerando compatibilidade entre os componentes.</p>
+              </div>
+              <div class="service-item-foot"><div><span class="price-label">A partir de</span><strong class="price">R$ 149,90</strong></div><a href="#contato" data-demo-contact aria-label="Consultar montagem de computadores"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </article>
+            <article class="service-item reveal delay-1">
+              <div>
+                <div class="service-item-top"><span class="service-icon"><i data-lucide="scan-search" aria-hidden="true"></i></span><span class="service-item-index">06</span></div>
+                <h3>Diagnóstico e reparo</h3>
+                <p>Identificação de problemas de hardware e software, análise técnica e apresentação de possíveis soluções.</p>
+              </div>
+              <div class="service-item-foot"><div><span class="price-label">A partir de</span><strong class="price">R$ 49,90</strong></div><a href="#contato" data-demo-contact aria-label="Consultar diagnóstico e reparo"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            </article>
+          </div>
+        </div>
+        <p class="price-disclaimer"><i data-lucide="info" aria-hidden="true"></i> Valores ilustrativos e fictícios. O orçamento real depende do equipamento, das peças e da complexidade do serviço. O valor de upgrade de hardware refere-se à mão de obra.</p>
+      </div>
+    </section>
+
+    <section class="problem-band" aria-labelledby="problem-title">
+      <div class="container problem-inner">
+        <div class="problem-photo reveal">
+          <img src="https://images.unsplash.com/photo-1721333087357-74d172010700?auto=format&fit=crop&w=1200&q=85" alt="Placa-mãe de computador em detalhe durante uma análise técnica" width="1200" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="problem-copy reveal delay-1">
+          <p class="eyebrow light">Vamos conversar</p>
+          <h2 id="problem-title">Seu computador está dando problemas?</h2>
+          <p>Não deixe um pequeno problema se transformar em uma grande dor de cabeça. Entre em contato, explique o que está acontecendo e receba uma orientação inicial sobre o serviço necessário.</p>
+          <a class="btn" href="#contato" data-demo-contact>Quero solicitar um orçamento <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-main-image"><img src="https://images.unsplash.com/photo-1741392078389-2ef353b32df1?auto=format&fit=crop&w=1100&q=85" alt="Detalhe dos componentes de uma placa-mãe" width="1100" height="1250" loading="lazy" decoding="async"></div>
+          <div class="about-index-card"><span>ByteCare / Nossa proposta</span><strong>Clareza em<br>cada etapa.</strong></div>
+        </div>
+        <div class="about-copy reveal delay-1">
+          <p class="eyebrow">Sobre a ByteCare</p>
+          <h2>Tecnologia, cuidado e confiança em cada atendimento.</h2>
+          <p>A ByteCare é uma empresa fictícia de assistência técnica em informática, criada para representar um negócio moderno, comprometido com a qualidade e a satisfação dos clientes.</p>
+          <p>Nossa proposta é oferecer soluções práticas para problemas tecnológicos, sempre priorizando a transparência, a responsabilidade e o cuidado com cada equipamento.</p>
+          <p>Acreditamos que um bom atendimento começa com uma boa conversa e termina com um cliente satisfeito.</p>
+          <div class="about-signoff">
+            <span class="about-signoff-mark"><i data-lucide="cpu" aria-hidden="true"></i></span>
+            <div><strong>ByteCare</strong><span>Seu computador em boas mãos. Tecnologia funcionando como deveria.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits-section" id="diferenciais">
+      <div class="container">
+        <div class="benefits-header reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Nosso jeito de atender</p>
+            <h2>Por que escolher a ByteCare?</h2>
+          </div>
+          <p class="benefits-side">A proposta é unir cuidado técnico e comunicação clara para que você saiba o que acontece com seu equipamento.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit reveal"><div class="benefit-top"><i data-lucide="message-square-text" aria-hidden="true"></i><span>01</span></div><h3>Diagnóstico transparente</h3><p>Explicamos os problemas identificados e apresentamos as possíveis soluções antes de iniciar qualquer reparo.</p></article>
+          <article class="benefit reveal delay-1"><div class="benefit-top"><i data-lucide="shield-check" aria-hidden="true"></i><span>02</span></div><h3>Cuidado com seu equipamento</h3><p>Cada computador recebe atenção durante todas as etapas do atendimento.</p></article>
+          <article class="benefit reveal delay-2"><div class="benefit-top"><i data-lucide="receipt-text" aria-hidden="true"></i><span>03</span></div><h3>Orçamento sem surpresas</h3><p>Você conhece os custos previstos antes da aprovação do serviço.</p></article>
+          <article class="benefit reveal"><div class="benefit-top"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><span>04</span></div><h3>Soluções personalizadas</h3><p>Cada equipamento possui necessidades diferentes. Por isso, buscamos a solução mais adequada para cada situação.</p></article>
+          <article class="benefit reveal delay-1"><div class="benefit-top"><i data-lucide="users" aria-hidden="true"></i><span>05</span></div><h3>Atendimento humanizado</h3><p>Explicamos os problemas sem complicar. Você entende o que está acontecendo com seu computador.</p></article>
+          <article class="benefit reveal delay-2"><div class="benefit-top"><i data-lucide="check-check" aria-hidden="true"></i><span>06</span></div><h3>Compromisso com a qualidade</h3><p>Trabalhamos com atenção aos detalhes e boas práticas de manutenção.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="process-head reveal">
+          <div class="section-heading">
+            <p class="eyebrow light">Como funciona</p>
+            <h2 id="process-title">É simples resolver seu problema!</h2>
+            <p>Um fluxo objetivo para você entender cada etapa, desde a primeira conversa até a entrega do equipamento.</p>
+          </div>
+          <span class="process-count">Do primeiro contato à entrega / 05 etapas</span>
+        </div>
+        <div class="process-track">
+          <article class="process-step reveal"><span class="step-number">01</span><h3>Entre em contato</h3><p>Conte para nossa equipe o que está acontecendo com seu computador.</p></article>
+          <article class="process-step reveal delay-1"><span class="step-number">02</span><h3>Avaliação técnica</h3><p>Realizamos uma análise para identificar a origem do problema.</p></article>
+          <article class="process-step reveal delay-2"><span class="step-number">03</span><h3>Receba seu orçamento</h3><p>Apresentamos o diagnóstico, os serviços recomendados e os valores.</p></article>
+          <article class="process-step reveal delay-3"><span class="step-number">04</span><h3>Aprovação e reparo</h3><p>Após sua autorização, iniciamos o serviço.</p></article>
+          <article class="process-step reveal"><span class="step-number">05</span><h3>Equipamento pronto</h3><p>Seu computador passa por uma verificação antes da entrega.</p></article>
+        </div>
+        <div class="process-bottom"><span>Transparência e acompanhamento em cada etapa do atendimento.</span><a class="btn btn-outline-light" href="#contato">Fale com a equipe <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="avaliacoes">
+      <div class="container">
+        <div class="reviews-header reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Experiências de demonstração</p>
+            <h2>O que nossos clientes dizem</h2>
+          </div>
+          <span class="fictional-stamp"><i data-lucide="info" aria-hidden="true"></i> Avaliações fictícias</span>
+        </div>
+        <div class="review-grid">
+          <article class="review-card reveal"><div class="review-top"><span class="review-mark">“</span><span class="stars" aria-label="Cinco estrelas">★★★★★</span></div><blockquote>Meu notebook estava extremamente lento. Recebi uma explicação clara do problema e das soluções possíveis. Atendimento excelente!</blockquote><div class="review-author"><strong>Carlos M.</strong><span>Avaliação fictícia 01</span></div></article>
+          <article class="review-card reveal delay-1"><div class="review-top"><span class="review-mark">“</span><span class="stars" aria-label="Cinco estrelas">★★★★★</span></div><blockquote>Precisava fazer um upgrade no meu computador e fui muito bem orientada. O atendimento foi transparente e profissional.</blockquote><div class="review-author"><strong>Fernanda R.</strong><span>Avaliação fictícia 02</span></div></article>
+          <article class="review-card reveal delay-2"><div class="review-top"><span class="review-mark">“</span><span class="stars" aria-label="Cinco estrelas">★★★★★</span></div><blockquote>Gostei bastante da atenção aos detalhes. Explicaram tudo antes de realizar o serviço. Recomendo!</blockquote><div class="review-author"><strong>Rafael S.</strong><span>Avaliação fictícia 03</span></div></article>
+        </div>
+        <p class="reviews-note">Avaliações fictícias, criadas exclusivamente para esta demonstração. Não representam clientes reais.</p>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Dúvidas frequentes</p>
+            <h2>Informação clara antes de começar.</h2>
+            <p>Confira algumas respostas sobre os serviços e o atendimento demonstrativo da ByteCare.</p>
+          </div>
+          <a class="faq-contact" href="#contato" data-demo-contact>Ainda tem dúvidas? Fale conosco <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="faq-list reveal delay-1">
+          <div class="faq-item open">
+            <button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-answer-1"><span>Quanto tempo demora para consertar um computador?</span><i data-lucide="plus" aria-hidden="true"></i></button>
+            <div class="faq-answer" id="faq-answer-1"><div><p>O prazo depende do problema identificado, da complexidade do reparo e da disponibilidade das peças necessárias.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2"><span>Vocês atendem notebooks e desktops?</span><i data-lucide="plus" aria-hidden="true"></i></button>
+            <div class="faq-answer" id="faq-answer-2"><div><p>Sim! A proposta da ByteCare contempla manutenção de notebooks e computadores de mesa.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3"><span>Preciso agendar um atendimento?</span><i data-lucide="plus" aria-hidden="true"></i></button>
+            <div class="faq-answer" id="faq-answer-3"><div><p>Recomendamos entrar em contato antecipadamente para verificar a disponibilidade e organizar o atendimento.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4"><span>Vocês fornecem orçamento antes do reparo?</span><i data-lucide="plus" aria-hidden="true"></i></button>
+            <div class="faq-answer" id="faq-answer-4"><div><p>Sim. O orçamento é apresentado para aprovação antes da execução do serviço.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-5"><span>Posso fazer upgrade no meu computador antigo?</span><i data-lucide="plus" aria-hidden="true"></i></button>
+            <div class="faq-answer" id="faq-answer-5"><div><p>Em muitos casos, sim! Uma avaliação técnica permite identificar quais componentes podem ser atualizados e quais melhorias são viáveis.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-6"><span>Meus arquivos serão apagados durante a manutenção?</span><i data-lucide="plus" aria-hidden="true"></i></button>
+            <div class="faq-answer" id="faq-answer-6"><div><p>Não necessariamente. Qualquer procedimento que possa afetar os dados deve ser explicado previamente. Recomendamos manter um backup dos arquivos importantes.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Vamos conversar</p>
+          <h2>Vamos resolver o problema do seu computador?</h2>
+          <p>Entre em contato com nossa equipe e solicite seu orçamento. Estamos prontos para ajudar!</p>
+          <div class="contact-highlights">
+            <div class="contact-mini"><span>Atendimento</span><strong>Segunda a sábado</strong></div>
+            <div class="contact-mini"><span>Localização demonstrativa</span><strong>Recife — Pernambuco</strong></div>
+          </div>
+        </div>
+        <div class="contact-panel reveal delay-1">
+          <div class="contact-panel-head"><h3>Informações de contato</h3><span>Dados fictícios</span></div>
+          <div class="contact-methods">
+            <div class="contact-method"><span class="contact-method-icon"><i data-lucide="mail" aria-hidden="true"></i></span><div><small>E-mail</small><span>contato@bytecare-ficticia.com</span></div></div>
+            <div class="contact-method"><span class="contact-method-icon"><i data-lucide="map-pin" aria-hidden="true"></i></span><div><small>Endereço</small><strong>Av. Tecnologia, 150 — Recife, PE</strong></div></div>
+          </div>
+          <div class="hours">
+            <h4>Horário de atendimento</h4>
+            <div class="hours-row"><span>Segunda a sexta</span><span>08h às 18h</span></div>
+            <div class="hours-row"><span>Sábado</span><span>08h às 13h</span></div>
+            <div class="hours-row"><span>Domingo</span><span>Fechado</span></div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn" href="#contato" data-demo-contact>Solicitar orçamento por e-mail <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn btn-outline-light" href="#contato" data-demo-contact>Enviar e-mail <i data-lucide="mail" aria-hidden="true"></i></a>
+          </div>
+          <p class="contact-fictitious"><i data-lucide="info" aria-hidden="true"></i> Todos os contatos, endereços e horários acima são fictícios.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="container closing-inner">
+        <div class="closing-copy reveal">
+          <p class="eyebrow">Seu próximo passo</p>
+          <h2>Não deixe seu computador limitar seu dia a dia!</h2>
+          <p>Conte com uma assistência técnica preparada para oferecer soluções, melhorar o desempenho do seu equipamento e devolver sua tranquilidade.</p>
+        </div>
+        <div class="closing-action reveal delay-1"><a class="btn" href="#contato" data-demo-contact>Solicitar meu orçamento agora <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="whatsapp-float" type="button" data-demo-contact aria-label="WhatsApp — demonstração, contato indisponível" title="Demonstração: contato indisponível">
+    <span class="whatsapp-float-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+    <span class="whatsapp-float-copy"><strong>WhatsApp</strong><small>APENAS DEMONSTRAÇÃO</small></span>
+  </button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="ByteCare — voltar ao início"><span class="brand-mark"><i data-lucide="cpu" aria-hidden="true"></i></span><span class="brand-name">Byte<span>Care</span></span></a>
+          <p>Seu computador em boas mãos. Tecnologia funcionando como deveria.</p>
+        </div>
+        <div class="footer-column"><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#sobre">Sobre nós</a></li><li><a href="#contato">Contato</a></li></ul></div>
+        <div class="footer-column"><h4>Serviços</h4><ul><li><a href="#servicos">Manutenção de computadores</a></li><li><a href="#servicos">Formatação</a></li><li><a href="#servicos">Upgrade de hardware</a></li><li><a href="#servicos">Limpeza interna</a></li><li><a href="#servicos">Montagem de computadores</a></li><li><a href="#servicos">Diagnóstico e reparo</a></li></ul></div>
+        <div class="footer-column"><h4>Contato</h4><ul><li><span>contato@bytecare-ficticia.com</span></li><li>Recife — Pernambuco</li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ByteCare. Marca fictícia criada exclusivamente para demonstração de design e desenvolvimento web.</p>
+        <a class="back-top" href="#top" aria-label="Voltar ao topo"><i data-lucide="arrow-up" aria-hidden="true"></i></a>
+      </div>
+      <p class="footer-credit">Landing page de demonstração, feita por miguel alves</p>
+      <p class="footer-disclaimer">Marca, serviços, valores, avaliações, contatos, endereço e horários apresentados nesta página são fictícios e destinados exclusivamente à demonstração.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Todos os contatos são demonstrativos: nenhuma chamada externa é realizada.
+      document.addEventListener('click', event => {
+        const contactAction = event.target.closest('[data-demo-contact]');
+        if (!contactAction) return;
+        event.preventDefault();
+        window.alert('Demonstração! A ByteCare é uma marca fictícia e este botão não realiza contato pelo WhatsApp ou e-mail.');
+      });
+
+      const menuButton = document.querySelector('.menu-toggle');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const closeMenu = () => {
+        mobileMenu.classList.remove('open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        mobileMenu.inert = true;
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menu');
+        document.body.classList.remove('menu-open');
+        menuButton.innerHTML = '<i data-lucide="menu" aria-hidden="true"></i>';
+        window.lucide?.createIcons();
+      };
+      menuButton.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+        mobileMenu.inert = !isOpen;
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+        document.body.classList.toggle('menu-open', isOpen);
+        menuButton.innerHTML = isOpen
+          ? '<i data-lucide="x" aria-hidden="true"></i>'
+          : '<i data-lucide="menu" aria-hidden="true"></i>';
+        window.lucide?.createIcons();
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
+      });
+
+      // Accordion: uma resposta aberta por vez, com estados acessíveis.
+      document.querySelectorAll('.faq-question').forEach(button => {
+        button.addEventListener('click', () => {
+          const currentItem = button.closest('.faq-item');
+          const shouldOpen = !currentItem.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(item => {
+            item.classList.remove('open');
+            item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          });
+          if (shouldOpen) {
+            currentItem.classList.add('open');
+            button.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Entradas suaves conforme as seções chegam à área visível.
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries, observerInstance) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observerInstance.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+      }
+
+      // Ativa o estado do item de navegação da seção atualmente visível.
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.desktop-nav a');
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(link => {
+              const active = link.getAttribute('href') === `#${entry.target.id}`;
+              link.classList.toggle('active', active);
+            });
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        sections.forEach(section => sectionObserver.observe(section));
+      }
+
+      // Cria os ícones vetoriais da biblioteca Lucide, quando disponível.
+      window.addEventListener('load', () => window.lucide?.createIcons());
+    })();
+  </script>
+</body>
+</html>
